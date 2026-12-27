@@ -1,0 +1,34 @@
+{
+  "manifest_version": "0.3",
+  "name": "after-effects-mcp",
+  "display_name": "After Effects MCP (unofficial)",
+  "version": "1.1.0",
+  "description": "Control Adobe After Effects from Claude: create compositions, text, shapes, keyframes and effects.",
+  "long_description": "Connects Claude to the MCP Bridge Auto panel in After Effects. The panel is installed by ae-mcp-installer and has to be open while you work (Window > mcp-bridge-auto.jsx).\n\nBased on [after-effects-mcp](https://github.com/DaxPerera/after-effects-mcp) by DaxPerera (formerly Dakkshin), MIT License. Not affiliated with Adobe or Anthropic.",
+  "author": {
+    "name": "wizley9999",
+    "url": "https://github.com/wizley9999/ae-mcp-installer"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wizley9999/ae-mcp-installer.git"
+  },
+  "documentation": "https://github.com/wizley9999/ae-mcp-installer#readme",
+  "support": "https://github.com/wizley9999/ae-mcp-installer/issues",
+  "license": "MIT",
+  "keywords": ["after effects", "adobe", "motion graphics", "video"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"]
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

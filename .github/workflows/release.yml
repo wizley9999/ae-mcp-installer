@@ -1,0 +1,33 @@
+name: Release
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+concurrency: release
+
+defaults:
+  run:
+    shell: powershell
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Version
+        run: |
+          $last = git ls-remote --tags --refs origin 'v1.1.*' | ForEach-Object { [int]($_ -split '\.')[-1] } | Measure-Object -Maximum
+          Add-Content -Path $env:GITHUB_ENV -Value "VERSION=1.1.$($last.Maximum + 1)"
+      - name: Build
+        run: .\build.ps1 -Version $env:VERSION
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$env:VERSION" dist\ae-mcp-installer.zip `
+            --target $env:GITHUB_SHA --title "v$env:VERSION" `
+            --notes 'Download **ae-mcp-installer.zip**, extract it and double-click `install.cmd`.'
